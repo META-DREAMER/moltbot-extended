@@ -30,7 +30,6 @@ ghcr.io/meta-dreamer/moltbot-extended:main
 - fd-find (fd)
 
 ### Package Managers
-- [bun](https://bun.sh/) - Fast JavaScript runtime and package manager
 - [uv](https://github.com/astral-sh/uv) - Fast Python package manager from Astral
 
 ### AI CLIs

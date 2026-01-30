@@ -30,15 +30,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Create symlink for fd (Debian names it fdfind)
 RUN ln -sf /usr/bin/fdfind /usr/bin/fd
 
+# Set zsh as default shell for node user
+RUN chsh -s /usr/bin/zsh node
+
 # Switch to node user for user-level installations
 USER node
 WORKDIR /home/node
 
 # Set up PATH for user installations
-ENV PATH="/home/node/.local/bin:/home/node/.bun/bin:/home/node/.cargo/bin:${PATH}"
+ENV PATH="/home/node/.local/bin:/home/node/.npm-global/bin:/home/node/.cargo/bin:${PATH}"
 
-# Install bun
-RUN curl -fsSL https://bun.sh/install | bash
+# Configure npm to use local directory for global packages
+RUN mkdir -p /home/node/.npm-global && \
+    npm config set prefix '/home/node/.npm-global'
 
 # Install uv (Python package manager from Astral)
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -46,16 +50,11 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 # Install Claude Code CLI
 RUN curl -fsSL https://claude.ai/install.sh | bash
 
-# Install Node.js-based AI CLIs using bun
-RUN /home/node/.bun/bin/bun install -g @google/gemini-cli opencode-ai@latest
+# Install Node.js-based AI CLIs using npm
+RUN npm install -g @google/gemini-cli opencode-ai@latest
 
-# Set zsh as default shell for node user
-USER root
-RUN chsh -s /usr/bin/zsh node
-
-# Create basic zsh configuration
-USER node
-RUN echo 'export PATH="/home/node/.local/bin:/home/node/.bun/bin:/home/node/.cargo/bin:$PATH"' >> /home/node/.zshrc && \
+# Create zsh configuration with proper PATH
+RUN echo 'export PATH="/home/node/.local/bin:/home/node/.npm-global/bin:/home/node/.cargo/bin:$PATH"' >> /home/node/.zshrc && \
     echo 'export SHELL=/usr/bin/zsh' >> /home/node/.zshrc
 
 # Set default shell environment
