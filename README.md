@@ -28,9 +28,12 @@ ghcr.io/meta-dreamer/moltbot-extended:main
 - unzip
 - ripgrep (rg)
 - fd-find (fd)
+- [gh](https://cli.github.com/) - GitHub CLI
 
 ### Package Managers
+- [Homebrew](https://brew.sh/) (Linuxbrew) - Install additional tools on-demand
 - [uv](https://github.com/astral-sh/uv) - Fast Python package manager from Astral
+- npm (for Node.js packages)
 
 ### AI CLIs
 - [Claude Code](https://claude.ai/code) - Anthropic's CLI for Claude
@@ -47,3 +50,8 @@ ghcr.io/meta-dreamer/moltbot-extended:main
 
 - linux/amd64
 - linux/arm64
+
+## Notes
+
+- Homebrew analytics and auto-update are disabled by default
+- Use `brew install <package>` to install additional tools as needed
